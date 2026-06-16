@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Loan Result - Prediction Hub{% endblock %}
+{% block page_title %}Loan Prediction Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="result-card">
+            <div class="result-header {% if prediction.prediction_result == 'Approved' %}approved{% else %}rejected{% endif %}">
+                <div class="result-icon">
+                    <i class="bi {% if prediction.prediction_result == 'Approved' %}bi-check-circle-fill{% else %}bi-x-circle-fill{% endif %}"></i>
+                </div>
+                <h2 class="result-title {% if prediction.prediction_result == 'Approved' %}text-success{% else %}text-danger{% endif %}">
+                    Loan {{ prediction.prediction_result }}
+                </h2>
+                <p class="result-subtitle">Prediction completed on {{ prediction.created_at|date:"F d, Y H:i" }}</p>
+            </div>
+
+            <div class="result-body">
+                <div class="result-metric">
+                    <span class="result-metric-label">Approval Probability</span>
+                    <span class="result-metric-value">{{ prediction.approval_probability }}%</span>
+                </div>
+                <div class="progress-custom">
+                    <div class="progress-bar-custom {% if prediction.approval_probability < 50 %}danger{% endif %}"
+                         style="width: {{ prediction.approval_probability }}%"></div>
+                </div>
+
+                <div class="result-metric mt-3">
+                    <span class="result-metric-label">Eligibility Score</span>
+                    <span class="result-metric-value">{{ prediction.eligibility_score }} / 100</span>
+                </div>
+
+                <div class="result-metric">
+                    <span class="result-metric-label">Gender</span>
+                    <span class="result-metric-value">{{ prediction.get_gender_display }}</span>
+                </div>
+                <div class="result-metric">
+                    <span class="result-metric-label">Education</span>
+                    <span class="result-metric-value">{{ prediction.get_education_display }}</span>
+                </div>
+                <div class="result-metric">
+                    <span class="result-metric-label">Income</span>
+                    <span class="result-metric-value">₹{{ prediction.applicant_income|floatformat:0 }}</span>
+                </div>
+                <div class="result-metric">
+                    <span class="result-metric-label">Loan Amount</span>
+                    <span class="result-metric-value">₹{{ prediction.loan_amount|floatformat:0 }}K</span>
+                </div>
+
+                <div class="mt-4 d-flex gap-2 flex-wrap">
+                    <a href="{% url 'finance:loan_prediction' %}" class="btn-primary-custom">
+                        <i class="bi bi-arrow-repeat"></i> New Prediction
+                    </a>
+                    <a href="{% url 'dashboard:dashboard' %}" class="btn-outline-custom">
+                        <i class="bi bi-grid-1x2"></i> Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% include 'includes/recommendations_card.html' %}
+    </div>
+</div>
+{% endblock %}

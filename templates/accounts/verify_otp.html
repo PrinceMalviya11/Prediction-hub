@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% block title %}Verify OTP - Prediction Hub{% endblock %}
+
+{% block auth_content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <div class="auth-logo">
+                <i class="bi bi-shield-check"></i>
+            </div>
+            <h3>Verify OTP</h3>
+            <p>Enter the 6-digit code sent to <strong>{{ masked_email }}</strong></p>
+        </div>
+        <div class="auth-card-body">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert-modern alert-{{ message.tags }}-modern mb-3">
+                        <i class="bi {% if message.tags == 'success' %}bi-check-circle-fill{% else %}bi-exclamation-circle-fill{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- OTP Expiry Timer -->
+            <div class="otp-timer-wrapper mb-3" id="otpTimerWrapper">
+                <div class="otp-timer-bar">
+                    <div class="otp-timer-fill" id="otpTimerFill"></div>
+                </div>
+                <div class="otp-timer-text">
+                    <i class="bi bi-clock"></i>
+                    <span id="otpTimerText">{{ time_remaining }}s remaining</span>
+                </div>
+            </div>
+
+            <form method="POST" class="needs-validation" novalidate id="otpVerifyForm">
+                {% csrf_token %}
+                {{ form.otp }}
+
+                {% if form.errors %}
+                    <div class="alert-modern alert-danger-modern mb-3">
+                        <i class="bi bi-exclamation-circle-fill"></i>
+                        <div>
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- OTP Input Boxes -->
+                <div class="otp-input-group mb-3">
+                    <input type="text" maxlength="1" class="otp-digit-input" data-index="0" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" autofocus>
+                    <input type="text" maxlength="1" class="otp-digit-input" data-index="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="text" maxlength="1" class="otp-digit-input" data-index="2" inputmode="numeric" pattern="[0-9]">
+                    <span class="otp-separator">—</span>
+                    <input type="text" maxlength="1" class="otp-digit-input" data-index="3" inputmode="numeric" pattern="[0-9]">
+                    <input type="text" maxlength="1" class="otp-digit-input" data-index="4" inputmode="numeric" pattern="[0-9]">
+                    <input type="text" maxlength="1" class="otp-digit-input" data-index="5" inputmode="numeric" pattern="[0-9]">
+                </div>
+
+                <!-- Attempts remaining -->
+                <div class="otp-attempts-info mb-4">
+                    <span class="attempts-badge {% if remaining_attempts <= 1 %}attempts-critical{% endif %}">
+                        <i class="bi bi-key"></i> {{ remaining_attempts }} attempt{{ remaining_attempts|pluralize }} remaining
+                    </span>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn-primary-custom justify-content-center" id="btnVerifyOtp">
+                        <i class="bi bi-check2-circle"></i> Verify Code
+                    </button>
+                </div>
+            </form>
+
+            <!-- Resend OTP -->
+            <div class="otp-resend-wrapper text-center">
+                <p class="otp-resend-text">Didn't receive the code?</p>
+                <form method="POST" action="{% url 'accounts:resend_otp' %}" class="d-inline" id="resendOtpForm">
+                    {% csrf_token %}
+                    {% if remaining_resends > 0 %}
+                        <button type="submit" class="btn-resend-otp" id="btnResendOtp">
+                            <i class="bi bi-arrow-clockwise"></i> Resend OTP
+                            <span class="resend-count">({{ remaining_resends }} left)</span>
+                        </button>
+                    {% else %}
+                        <button type="button" class="btn-resend-otp" disabled>
+                            <i class="bi bi-x-circle"></i> Maximum resends reached
+                        </button>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+        <div class="auth-card-footer">
+            <a href="{% url 'accounts:forgot_password' %}"><i class="bi bi-arrow-left"></i> Try a different email</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    // ===== OTP Digit Inputs =====
+    const digitInputs = document.querySelectorAll('.otp-digit-input');
+    const hiddenOtp = document.getElementById('id_otp');
+
+    function updateHiddenField() {
+        let otp = '';
+        digitInputs.forEach(input => { otp += input.value; });
+        hiddenOtp.value = otp;
+    }
+
+    digitInputs.forEach((input, index) => {
+        input.addEventListener('input', function(e) {
+            // Only allow digits
+            this.value = this.value.replace(/[^0-9]/g, '');
+
+            if (this.value.length === 1 && index < digitInputs.length - 1) {
+                digitInputs[index + 1].focus();
+            }
+            updateHiddenField();
+        });
+
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                digitInputs[index - 1].focus();
+                digitInputs[index - 1].value = '';
+                updateHiddenField();
+            }
+        });
+
+        // Handle paste
+        input.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
+            for (let i = 0; i < Math.min(pasted.length, digitInputs.length); i++) {
+                digitInputs[i].value = pasted[i];
+            }
+            const focusIdx = Math.min(pasted.length, digitInputs.length - 1);
+            digitInputs[focusIdx].focus();
+            updateHiddenField();
+        });
+    });
+
+    // ===== Countdown Timer =====
+    let timeRemaining = {{ time_remaining }};
+    const timerText = document.getElementById('otpTimerText');
+    const timerFill = document.getElementById('otpTimerFill');
+    const timerWrapper = document.getElementById('otpTimerWrapper');
+    const totalTime = 300; // 5 minutes
+
+    function updateTimer() {
+        if (timeRemaining <= 0) {
+            timerText.textContent = 'OTP Expired';
+            timerFill.style.width = '0%';
+            timerWrapper.classList.add('expired');
+            // Disable verify button
+            document.getElementById('btnVerifyOtp').disabled = true;
+            document.getElementById('btnVerifyOtp').innerHTML = '<i class="bi bi-x-circle"></i> OTP Expired';
+            return;
+        }
+
+        const minutes = Math.floor(timeRemaining / 60);
+        const seconds = timeRemaining % 60;
+        timerText.textContent = `${minutes}:${seconds.toString().padStart(2, '0')} remaining`;
+        timerFill.style.width = ((timeRemaining / totalTime) * 100) + '%';
+
+        timeRemaining--;
+        setTimeout(updateTimer, 1000);
+    }
+
+    updateTimer();
+
+    // ===== Loading state on submit =====
+    document.getElementById('otpVerifyForm').addEventListener('submit', function() {
+        const btn = document.getElementById('btnVerifyOtp');
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span> Verifying...';
+        btn.disabled = true;
+    });
+
+    // ===== Resend loading state =====
+    const resendForm = document.getElementById('resendOtpForm');
+    if (resendForm) {
+        resendForm.addEventListener('submit', function() {
+            const btn = document.getElementById('btnResendOtp');
+            if (btn && !btn.disabled) {
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span> Resending...';
+                btn.disabled = true;
+            }
+        });
+    }
+})();
+</script>
+{% endblock %}

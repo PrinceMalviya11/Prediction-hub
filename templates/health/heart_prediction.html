@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Heart Disease Prediction - Prediction Hub{% endblock %}
+{% block page_title %}Heart Disease Risk Prediction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="form-card">
+            <div class="form-card-header health">
+                <div class="form-icon">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                </div>
+                <div>
+                    <h4>Heart Disease Risk Prediction</h4>
+                    <p>Enter cardiovascular parameters for risk assessment</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <form method="POST" class="prediction-form needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Age</label>
+                            {{ form.age }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Sex</label>
+                            {{ form.sex }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Chest Pain Type</label>
+                            {{ form.chest_pain_type }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Resting Blood Pressure</label>
+                            {{ form.resting_bp }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Cholesterol (mg/dL)</label>
+                            {{ form.cholesterol }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Fasting Blood Sugar</label>
+                            {{ form.fasting_bs }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">ECG Results</label>
+                            {{ form.ecg_results }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Max Heart Rate (bpm)</label>
+                            {{ form.max_hr }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Exercise Angina</label>
+                            {{ form.exercise_angina }}
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn-primary-custom" style="background:var(--health-gradient);">
+                            <i class="bi bi-cpu"></i> Predict Heart Disease Risk
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

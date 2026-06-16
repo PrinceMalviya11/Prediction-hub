@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Career Recommendation - Prediction Hub{% endblock %}
+{% block page_title %}Career Recommendation{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="form-card">
+            <div class="form-card-header education">
+                <div class="form-icon">
+                    <i class="bi bi-briefcase-fill"></i>
+                </div>
+                <div>
+                    <h4>Career Recommendation System</h4>
+                    <p>Rate your skills and get AI-recommended career paths</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <form method="POST" class="prediction-form needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Coding Skills (1-10)</label>
+                            {{ form.coding_skills }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Analytical Skills (1-10)</label>
+                            {{ form.analytical_skills }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Communication (1-10)</label>
+                            {{ form.communication_skills }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Creativity (1-10)</label>
+                            {{ form.creativity_skills }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Programming (1-10)</label>
+                            {{ form.programming_knowledge }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Math Skills (1-10)</label>
+                            {{ form.math_skills }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Preferred Domain</label>
+                            {{ form.domain_interest }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Academic Performance (%)</label>
+                            {{ form.academic_performance }}
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn-primary-custom" style="background:var(--education-gradient);">
+                            <i class="bi bi-cpu"></i> Get Career Recommendations
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

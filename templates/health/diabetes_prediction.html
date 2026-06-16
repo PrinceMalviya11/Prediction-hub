@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Diabetes Prediction - Prediction Hub{% endblock %}
+{% block page_title %}Diabetes Risk Prediction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="form-card">
+            <div class="form-card-header health">
+                <div class="form-icon">
+                    <i class="bi bi-droplet-fill"></i>
+                </div>
+                <div>
+                    <h4>Diabetes Risk Prediction</h4>
+                    <p>Enter health parameters to assess diabetes risk</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <form method="POST" class="prediction-form needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Pregnancies</label>
+                            {{ form.pregnancies }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Glucose (mg/dL)</label>
+                            {{ form.glucose }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Blood Pressure (mmHg)</label>
+                            {{ form.blood_pressure }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Skin Thickness (mm)</label>
+                            {{ form.skin_thickness }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Insulin (μU/mL)</label>
+                            {{ form.insulin }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">BMI (kg/m²)</label>
+                            {{ form.bmi }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Diabetes Pedigree Function</label>
+                            {{ form.diabetes_pedigree }}
+                            <div class="form-text">A function that scores likelihood based on family history (0.08 - 2.42)</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Age</label>
+                            {{ form.age }}
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn-primary-custom" style="background:var(--health-gradient);">
+                            <i class="bi bi-cpu"></i> Predict Diabetes Risk
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

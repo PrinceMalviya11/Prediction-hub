@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Placement Result - Prediction Hub{% endblock %}
+{% block page_title %}Placement Prediction Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="result-card">
+            <div class="result-header {% if prediction.prediction_result == 'Placed' %}approved{% else %}rejected{% endif %}">
+                <div class="result-icon">
+                    <i class="bi {% if prediction.prediction_result == 'Placed' %}bi-trophy-fill{% else %}bi-x-circle-fill{% endif %}"></i>
+                </div>
+                <h2 class="result-title {% if prediction.prediction_result == 'Placed' %}text-success{% else %}text-danger{% endif %}">
+                    {{ prediction.prediction_result }}
+                </h2>
+                <p class="result-subtitle">Analysis completed on {{ prediction.created_at|date:"F d, Y H:i" }}</p>
+            </div>
+
+            <div class="result-body">
+                <div class="result-metric">
+                    <span class="result-metric-label">Placement Probability</span>
+                    <span class="result-metric-value">{{ prediction.placement_probability }}%</span>
+                </div>
+                <div class="progress-custom">
+                    <div class="progress-bar-custom {% if prediction.placement_probability < 50 %}danger{% endif %}"
+                         style="width: {{ prediction.placement_probability }}%"></div>
+                </div>
+
+                <div class="result-metric mt-3">
+                    <span class="result-metric-label">SSC / HSC / Degree</span>
+                    <span class="result-metric-value">{{ prediction.ssc_percentage }}% / {{ prediction.hsc_percentage }}% / {{ prediction.degree_percentage }}%</span>
+                </div>
+                <div class="result-metric">
+                    <span class="result-metric-label">Aptitude Score</span>
+                    <span class="result-metric-value">{{ prediction.aptitude_score }}</span>
+                </div>
+                <div class="result-metric">
+                    <span class="result-metric-label">Communication Skills</span>
+                    <span class="result-metric-value">{{ prediction.communication_skills }} / 10</span>
+                </div>
+                <div class="result-metric">
+                    <span class="result-metric-label">Work Experience</span>
+                    <span class="result-metric-value">{{ prediction.get_work_experience_display }}</span>
+                </div>
+
+                <div class="mt-4 d-flex gap-2 flex-wrap">
+                    <a href="{% url 'education:placement_prediction' %}" class="btn-primary-custom" style="background:var(--education-gradient);">
+                        <i class="bi bi-arrow-repeat"></i> New Prediction
+                    </a>
+                    <a href="{% url 'dashboard:dashboard' %}" class="btn-outline-custom">
+                        <i class="bi bi-grid-1x2"></i> Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% include 'includes/recommendations_card.html' %}
+    </div>
+</div>
+{% endblock %}

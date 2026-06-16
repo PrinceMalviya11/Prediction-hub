@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Student Placement Prediction - Prediction Hub{% endblock %}
+{% block page_title %}Student Placement Prediction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="form-card">
+            <div class="form-card-header education">
+                <div class="form-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div>
+                    <h4>Student Placement Prediction</h4>
+                    <p>Enter your academic and skill details to predict placement outcome</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <form method="POST" class="prediction-form needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">SSC Percentage (%)</label>
+                            {{ form.ssc_percentage }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">HSC Percentage (%)</label>
+                            {{ form.hsc_percentage }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Degree Percentage (%)</label>
+                            {{ form.degree_percentage }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Work Experience</label>
+                            {{ form.work_experience }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Aptitude Score</label>
+                            {{ form.aptitude_score }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Communication Skills (1-10)</label>
+                            {{ form.communication_skills }}
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn-primary-custom" style="background:var(--education-gradient);">
+                            <i class="bi bi-cpu"></i> Predict Placement
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

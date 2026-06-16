@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Diabetes Result - Prediction Hub{% endblock %}
+{% block page_title %}Diabetes Prediction Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="result-card">
+            <div class="result-header {% if prediction.prediction_result == 'Non-Diabetic' %}approved{% else %}risk{% endif %}">
+                <div class="result-icon">
+                    <i class="bi {% if prediction.prediction_result == 'Non-Diabetic' %}bi-shield-check{% else %}bi-exclamation-triangle-fill{% endif %}"></i>
+                </div>
+                <h2 class="result-title {% if prediction.prediction_result == 'Non-Diabetic' %}text-success{% else %}text-warning{% endif %}">
+                    {{ prediction.prediction_result }}
+                </h2>
+                <p class="result-subtitle">Analysis completed on {{ prediction.created_at|date:"F d, Y H:i" }}</p>
+            </div>
+
+            <div class="result-body">
+                <div class="result-metric">
+                    <span class="result-metric-label">Risk Percentage</span>
+                    <span class="result-metric-value">{{ prediction.risk_percentage }}%</span>
+                </div>
+                <div class="progress-custom">
+                    <div class="progress-bar-custom {% if prediction.risk_percentage > 50 %}danger{% endif %}"
+                         style="width: {{ prediction.risk_percentage }}%"></div>
+                </div>
+
+                <div class="result-metric mt-3">
+                    <span class="result-metric-label">Glucose Level</span>
+                    <span class="result-metric-value">{{ prediction.glucose }} mg/dL</span>
+                </div>
+                <div class="result-metric">
+                    <span class="result-metric-label">BMI</span>
+                    <span class="result-metric-value">{{ prediction.bmi }} kg/m²</span>
+                </div>
+                <div class="result-metric">
+                    <span class="result-metric-label">Blood Pressure</span>
+                    <span class="result-metric-value">{{ prediction.blood_pressure }} mmHg</span>
+                </div>
+                <div class="result-metric">
+                    <span class="result-metric-label">Age</span>
+                    <span class="result-metric-value">{{ prediction.age }}</span>
+                </div>
+
+                <div class="mt-4 d-flex gap-2 flex-wrap">
+                    <a href="{% url 'health:diabetes_prediction' %}" class="btn-primary-custom" style="background:var(--health-gradient);">
+                        <i class="bi bi-arrow-repeat"></i> New Prediction
+                    </a>
+                    <a href="{% url 'dashboard:dashboard' %}" class="btn-outline-custom">
+                        <i class="bi bi-grid-1x2"></i> Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% include 'includes/recommendations_card.html' %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+<div class="history-card-grid">
+    {% for record in history_page %}
+    <article class="history-summary-card">
+        <div class="history-summary-top">
+            <span class="badge-module badge-{{ record.module|lower }}">{{ record.module }}</span>
+            <span class="history-date">{{ record.created_at|date:"M d, Y" }}</span>
+        </div>
+        <div class="history-summary-icon history-summary-icon-{{ record.module|lower }}">
+            <i class="bi {% if record.module == 'Finance' %}bi-currency-rupee{% elif record.module == 'Health' %}bi-heart-pulse{% else %}bi-mortarboard{% endif %}"></i>
+        </div>
+        <h6>{{ record.prediction_type }}</h6>
+        <p class="history-result">{{ record.prediction_result }}</p>
+        <a href="{% url 'history:history_detail' record.pk %}" class="history-details-link">
+            View Details <i class="bi bi-arrow-up-right"></i>
+        </a>
+    </article>
+    {% empty %}
+    <div class="empty-state dashboard-history-empty">
+        <i class="bi bi-clock-history"></i>
+        <h5>No predictions yet</h5>
+        <p>Start making predictions to see your activity here.</p>
+        <a href="{% url 'home' %}" class="btn-primary-custom mt-2">Make a Prediction</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% if history_page.paginator.num_pages > 1 %}
+<div class="history-pager">
+    {% if history_page.has_previous %}
+    <a href="?history_page={{ history_page.previous_page_number }}" class="history-pager-button" aria-label="Previous history page" data-page="{{ history_page.previous_page_number }}">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    {% else %}
+    <span class="history-pager-button disabled" aria-disabled="true">
+        <i class="bi bi-arrow-left"></i>
+    </span>
+    {% endif %}
+
+    <span class="history-page-status">
+        {{ history_page.number }} of {{ history_page.paginator.num_pages }}
+    </span>
+
+    {% if history_page.has_next %}
+    <a href="?history_page={{ history_page.next_page_number }}" class="history-pager-button" aria-label="Next history page" data-page="{{ history_page.next_page_number }}">
+        <i class="bi bi-arrow-right"></i>
+    </a>
+    {% else %}
+    <span class="history-pager-button disabled" aria-disabled="true">
+        <i class="bi bi-arrow-right"></i>
+    </span>
+    {% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Career Recommendations - Prediction Hub{% endblock %}
+{% block page_title %}Your Career Recommendations{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="result-card">
+            <div class="result-header approved">
+                <div class="result-icon" style="background:rgba(46,125,50,0.1);color:var(--education-color);">
+                    <i class="bi bi-stars"></i>
+                </div>
+                <h2 class="result-title" style="color:var(--education-color);">
+                    AI Career Recommendations
+                </h2>
+                <p class="result-subtitle">Based on your skills and interests</p>
+            </div>
+
+            <div class="result-body">
+                <div class="row g-3">
+                    {% for career in careers %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="career-card animate-in">
+                            <div class="career-rank">{{ forloop.counter }}</div>
+                            <div style="width:48px;height:48px;border-radius:12px;background:rgba(46,125,50,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.3rem;color:var(--education-color);">
+                                <i class="bi bi-briefcase-fill"></i>
+                            </div>
+                            <h5>{{ career.name }}</h5>
+                            <div class="career-match">{{ career.match }}% Match</div>
+                            <div class="progress-custom mt-2">
+                                <div class="progress-bar-custom" style="width:{{ career.match }}%;background:var(--education-gradient);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <div class="empty-state">
+                            <i class="bi bi-briefcase"></i>
+                            <h5>No recommendations available</h5>
+                            <p>Please try again with different inputs.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mt-4 d-flex gap-2 flex-wrap">
+                    <a href="{% url 'education:career_recommendation' %}" class="btn-primary-custom" style="background:var(--education-gradient);">
+                        <i class="bi bi-arrow-repeat"></i> New Recommendation
+                    </a>
+                    <a href="{% url 'dashboard:dashboard' %}" class="btn-outline-custom">
+                        <i class="bi bi-grid-1x2"></i> Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

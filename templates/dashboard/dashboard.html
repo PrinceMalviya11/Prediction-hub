@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Prediction Hub{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .history-loading .history-content-wrapper {
+        opacity: 0.45;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+    .history-spinner-container {
+        display: none;
+        pointer-events: none;
+    }
+    .history-loading .history-spinner-container {
+        display: block !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Stat Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-3 col-md-6 animate-in">
+        <div class="stat-card total">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-value" data-animate-number="{{ total_count }}">0</div>
+                    <div class="stat-card-label">Total Predictions</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-cpu"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 animate-in">
+        <div class="stat-card finance">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-value" data-animate-number="{{ finance_count }}">0</div>
+                    <div class="stat-card-label">Finance Predictions</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-currency-rupee"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 animate-in">
+        <div class="stat-card health">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-value" data-animate-number="{{ health_count }}">0</div>
+                    <div class="stat-card-label">Health Predictions</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-heart-pulse"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 animate-in">
+        <div class="stat-card education">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-value" data-animate-number="{{ education_count }}">0</div>
+                    <div class="stat-card-label">Education Predictions</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<section class="dashboard-history animate-in">
+    <div class="dashboard-section-header">
+        <div>
+            <h5>Prediction History</h5>
+            <p>Review your latest prediction records and results.</p>
+        </div>
+        <a href="{% url 'history:history_list' %}" class="btn-outline-custom">
+            View All <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+    <div id="history-container" style="position: relative; min-height: 220px;">
+        <div class="history-spinner-container" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;">
+            <div class="spinner-modern"></div>
+        </div>
+        <div class="history-content-wrapper">
+            {% include 'dashboard/history_partial.html' %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const container = document.getElementById('history-container');
+    if (!container) return;
+
+    container.addEventListener('click', function (e) {
+        const button = e.target.closest('.history-pager-button');
+        if (!button || button.classList.contains('disabled')) return;
+        
+        e.preventDefault();
+        const page = button.getAttribute('data-page');
+        if (!page) return;
+
+        fetchHistoryPage(page);
+    });
+
+    function fetchHistoryPage(page) {
+        container.classList.add('history-loading');
+
+        const url = new URL(window.location.href);
+        url.searchParams.set('history_page', page);
+        url.searchParams.set('ajax', 'true');
+
+        fetch(url, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => {
+            if (!response.ok) throw new Error('Network response was not ok');
+            return response.text();
+        })
+        .then(html => {
+            const wrapper = container.querySelector('.history-content-wrapper');
+            if (wrapper) {
+                wrapper.innerHTML = html;
+            }
+            
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.searchParams.set('history_page', page);
+            window.history.pushState({ page: page }, '', cleanUrl.toString());
+        })
+        .catch(err => {
+            console.error('Error loading history page:', err);
+        })
+        .finally(() => {
+            container.classList.remove('history-loading');
+        });
+    }
+
+    window.addEventListener('popstate', function (event) {
+        const url = new URL(window.location.href);
+        const page = url.searchParams.get('history_page') || '1';
+        fetchHistoryPage(page);
+    });
+});
+</script>
+{% endblock %}

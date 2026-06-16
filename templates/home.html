@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Prediction Hub - AI Predictions Platform{% endblock %}
+{% block page_title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Prediction Hub</h1>
+        <p class="hero-tagline">One Platform, Multiple Intelligent Predictions</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'dashboard:dashboard' %}" class="btn-accent">
+                <i class="bi bi-grid-1x2-fill"></i> Go to Dashboard
+            </a>
+            <a href="#domains" class="btn-outline-custom" style="color:#fff;border-color:rgba(255,255,255,0.3);">
+                <i class="bi bi-arrow-down"></i> Explore Modules
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="stat-number">6</div>
+                <div class="stat-label">ML Models</div>
+            </div>
+            <div class="hero-stat">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Domains</div>
+            </div>
+            <div class="hero-stat">
+                <div class="stat-number">95%+</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Domain Cards -->
+<section id="domains" class="mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold" style="letter-spacing: -0.5px;">Prediction Modules</h2>
+        <p class="text-muted">Choose a domain to get intelligent AI-powered predictions</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Finance -->
+        <div class="col-lg-4 col-md-6 animate-in">
+            <div class="domain-card finance">
+                <div class="domain-icon">
+                    <i class="bi bi-currency-rupee"></i>
+                </div>
+                <h4>Finance</h4>
+                <p>Predict loan approvals and credit card eligibility with AI-powered analysis.</p>
+                <ul class="domain-features list-unstyled">
+                    <li><i class="bi bi-check-circle-fill"></i> Loan Approval Prediction</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Credit Card Approval</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Risk Score Analysis</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Eligibility Assessment</li>
+                </ul>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'finance:loan_prediction' %}" class="btn-primary-custom justify-content-center">
+                        <i class="bi bi-bank"></i> Loan Prediction
+                    </a>
+                    <a href="{% url 'finance:credit_card_prediction' %}" class="btn-outline-custom justify-content-center">
+                        <i class="bi bi-credit-card"></i> Credit Card
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health -->
+        <div class="col-lg-4 col-md-6 animate-in">
+            <div class="domain-card health">
+                <div class="domain-icon">
+                    <i class="bi bi-heart-pulse"></i>
+                </div>
+                <h4>Healthcare</h4>
+                <p>Early detection of diabetes and heart disease risk with machine learning models.</p>
+                <ul class="domain-features list-unstyled">
+                    <li><i class="bi bi-check-circle-fill"></i> Diabetes Risk Prediction</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Heart Disease Detection</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Health Risk Analysis</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Preventive Suggestions</li>
+                </ul>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'health:diabetes_prediction' %}" class="btn-primary-custom justify-content-center" style="background: var(--health-gradient);">
+                        <i class="bi bi-droplet"></i> Diabetes Check
+                    </a>
+                    <a href="{% url 'health:heart_prediction' %}" class="btn-outline-custom justify-content-center" style="color:var(--health-color);border-color:var(--health-color);">
+                        <i class="bi bi-heart-pulse"></i> Heart Disease
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="col-lg-4 col-md-6 animate-in">
+            <div class="domain-card education">
+                <div class="domain-icon">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+                <h4>Education</h4>
+                <p>Predict student placement chances and get AI-recommended career paths.</p>
+                <ul class="domain-features list-unstyled">
+                    <li><i class="bi bi-check-circle-fill"></i> Placement Prediction</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Career Recommendation</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Improvement Tips</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Skill Assessment</li>
+                </ul>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'education:placement_prediction' %}" class="btn-primary-custom justify-content-center" style="background: var(--education-gradient);">
+                        <i class="bi bi-mortarboard"></i> Placement
+                    </a>
+                    <a href="{% url 'education:career_recommendation' %}" class="btn-outline-custom justify-content-center" style="color:var(--education-color);border-color:var(--education-color);">
+                        <i class="bi bi-briefcase"></i> Career Path
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="mb-5">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold">How It Works</h3>
+        <p class="text-muted">Three simple steps to get your prediction</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4 animate-in">
+            <div class="card-modern text-center">
+                <div class="card-body">
+                    <div style="width:56px;height:56px;border-radius:14px;background:rgba(26,35,126,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.5rem;color:var(--primary);">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">1. Enter Data</h5>
+                    <p class="text-muted" style="font-size:0.88rem;">Fill in the prediction form with your details</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 animate-in">
+            <div class="card-modern text-center">
+                <div class="card-body">
+                    <div style="width:56px;height:56px;border-radius:14px;background:rgba(0,200,83,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.5rem;color:var(--accent);">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">2. AI Analyzes</h5>
+                    <p class="text-muted" style="font-size:0.88rem;">Our ML model processes and predicts the outcome</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 animate-in">
+            <div class="card-modern text-center">
+                <div class="card-body">
+                    <div style="width:56px;height:56px;border-radius:14px;background:rgba(21,101,192,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.5rem;color:var(--finance-color);">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">3. Get Results</h5>
+                    <p class="text-muted" style="font-size:0.88rem;">View detailed predictions with probability scores</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

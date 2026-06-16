@@ -1,0 +1,82 @@
+================================================================================
+  PREDICTION HUB — MODEL TRAINING SUMMARY REPORT
+================================================================================
+
+
+------------------------------------------------------------
+  LOAN APPROVAL
+------------------------------------------------------------
+  Model                       Accuracy   F1-Score    ROC-AUC
+  -------------------------------------------------------
+  Logistic Regression           0.8173     0.8372     0.8721  [BEST] SELECTED
+  Random Forest                 0.8220     0.8474     0.8880  [BEST] SELECTED
+  Gradient Boosting             0.8337     0.8539     0.8917  [BEST] SELECTED
+  SVM                           0.8267     0.8462     0.8805
+  XGBoost                       0.8068     0.8381     0.8852
+
+  -> Best: Gradient Boosting (F1=0.8539)
+
+------------------------------------------------------------
+  CREDIT CARD
+------------------------------------------------------------
+  Model                       Accuracy   F1-Score    ROC-AUC
+  -------------------------------------------------------
+  Logistic Regression           0.9058     0.8976     0.9538  [BEST] SELECTED
+  Random Forest                 0.9058     0.8960     0.9325
+  Gradient Boosting             0.8841     0.8689     0.9297
+  SVM                           0.9058     0.8976     0.9329
+  XGBoost                       0.8696     0.8548     0.9296
+
+  -> Best: Logistic Regression (F1=0.8976)
+
+------------------------------------------------------------
+  DIABETES
+------------------------------------------------------------
+  Model                       Accuracy   F1-Score    ROC-AUC
+  -------------------------------------------------------
+  Logistic Regression           0.7013     0.5400     0.8109  [BEST] SELECTED
+  Random Forest                 0.7468     0.6061     0.8128  [BEST] SELECTED
+  Gradient Boosting             0.7597     0.6408     0.8202  [BEST] SELECTED
+  SVM                           0.7403     0.5918     0.7989
+  XGBoost                       0.7532     0.6346     0.8107
+
+  -> Best: Gradient Boosting (F1=0.6408)
+
+------------------------------------------------------------
+  HEART DISEASE
+------------------------------------------------------------
+  Model                       Accuracy   F1-Score    ROC-AUC
+  -------------------------------------------------------
+  Logistic Regression           0.7593     0.7234     0.8444  [BEST] SELECTED
+  Random Forest                 0.7778     0.7692     0.8285  [BEST] SELECTED
+  Gradient Boosting             0.7963     0.7843     0.7972  [BEST] SELECTED
+  SVM                           0.7593     0.7347     0.8569
+  XGBoost                       0.7593     0.7547     0.8111
+
+  -> Best: Gradient Boosting (F1=0.7843)
+
+------------------------------------------------------------
+  PLACEMENT
+------------------------------------------------------------
+  Model                       Accuracy   F1-Score    ROC-AUC
+  -------------------------------------------------------
+  Logistic Regression           0.8140     0.8710     0.9359  [BEST] SELECTED
+  Random Forest                 0.7907     0.8571     0.9000
+  Gradient Boosting             0.7674     0.8387     0.8692
+  SVM                           0.7674     0.8387     0.8718
+  XGBoost                       0.7907     0.8571     0.8744
+
+  -> Best: Logistic Regression (F1=0.8710)
+
+------------------------------------------------------------
+  CAREER
+------------------------------------------------------------
+  Model                       Accuracy   F1-Score    ROC-AUC
+  -------------------------------------------------------
+  Logistic Regression           0.8156     0.7375     0.6556  [BEST] SELECTED
+  Random Forest                 0.7933     0.7349     0.6033
+  Gradient Boosting             0.7598     0.7204     0.5914
+  SVM                           0.8101     0.7251     0.5654
+  XGBoost                       0.7598     0.7260     0.6085
+
+  -> Best: Logistic Regression (F1=0.7375)

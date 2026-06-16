@@ -1,0 +1,25 @@
+{% if recommendations %}
+<div class="card smart-recommendation-card mt-4">
+    <div class="card-body">
+        <div class="smart-recommendation-header">
+            <div class="smart-recommendation-icon">
+                <i class="bi bi-lightbulb-fill"></i>
+            </div>
+            <div>
+                <h5 class="smart-recommendation-title mb-1">Smart Recommendations</h5>
+                <p class="smart-recommendation-subtitle">Personalized guidance based on this prediction result.</p>
+            </div>
+        </div>
+        <ul class="smart-recommendation-list">
+            {% for recommendation in recommendations %}
+            <li class="smart-recommendation-item">
+                <div class="smart-recommendation-icon-circle">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <span class="smart-recommendation-text">{{ recommendation }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endif %}

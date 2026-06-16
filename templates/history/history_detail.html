@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}Prediction Details - Prediction Hub{% endblock %}
+{% block page_title %}Prediction Details{% endblock %}
+
+{% block content %}
+<div class="detail-hero">
+    <div>
+        <span class="badge-module badge-{{ record.module|lower }}">{{ record.module }}</span>
+        <h2>{{ record.prediction_type }}</h2>
+        <p>Complete prediction record #{{ details.prediction_id }}</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{% url 'history:history_report' record.pk %}" class="btn-accent pdf-download-button" data-pdf-download>
+            <span class="pdf-button-spinner" aria-hidden="true"></span>
+            <i class="bi bi-file-earmark-pdf"></i>
+            <span class="pdf-button-label">Download PDF Report</span>
+        </a>
+        <a href="{% url 'history:history_list' %}" class="btn-history-back btn-outline-custom">
+            <i class="bi bi-arrow-left"></i> Back to History
+        </a>
+    </div>
+</div>
+
+<div class="detail-grid">
+    <section class="detail-card detail-card-wide">
+        <div class="detail-card-title"><i class="bi bi-info-circle"></i> Prediction Summary</div>
+        <div class="detail-list">
+            <div><span>Module Name</span><strong>{{ record.module }}</strong></div>
+            <div><span>Prediction Type</span><strong>{{ record.prediction_type }}</strong></div>
+            <div><span>Prediction ID</span><strong>#{{ details.prediction_id }}</strong></div>
+            <div><span>Prediction Result</span><strong>{{ record.prediction_result }}</strong></div>
+            <div><span>Date & Time</span><strong>{{ record.created_at|date:"F d, Y H:i" }}</strong></div>
+        </div>
+    </section>
+
+    <section class="detail-card detail-card-wide">
+        <div class="detail-card-title"><i class="bi bi-sliders"></i> User Inputs & Feature Values</div>
+        <div class="feature-grid">
+            {% for item in details.inputs %}
+            <div class="feature-item">
+                <span>{{ item.name }}</span>
+                <strong>{{ item.value }}</strong>
+            </div>
+            {% empty %}
+            <p class="text-muted mb-0">Input details were not recorded for this prediction.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="detail-card detail-card-wide">
+        <div class="detail-card-title"><i class="bi bi-speedometer2"></i> Scores & Confidence</div>
+        {% for metric in details.confidence %}
+        <div class="confidence-row">
+            <div><span>{{ metric.name }}</span><strong>{{ metric.display_value }}</strong></div>
+            <div class="progress-custom">
+                <div class="progress-bar-custom" style="width:{{ metric.value }}%"></div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted mb-0">A confidence score is not available for this prediction.</p>
+        {% endfor %}
+    </section>
+
+    {% if details.outputs %}
+    <section class="detail-card detail-card-wide">
+        <div class="detail-card-title"><i class="bi bi-list-stars"></i> Generated Outputs</div>
+        <div class="feature-grid">
+            {% for output in details.outputs %}
+            <div class="feature-item">
+                <span>{{ output.name }}</span>
+                <strong>{{ output.value }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if details.recommendations %}
+    <section class="detail-card detail-card-wide">
+        <div class="detail-card-title"><i class="bi bi-lightbulb-fill"></i> Recommendations</div>
+        <ul class="smart-recommendation-list detail-recommendation-list">
+            {% for recommendation in details.recommendations %}
+            <li class="smart-recommendation-item">
+                <div class="smart-recommendation-icon-circle">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <span class="smart-recommendation-text">{{ recommendation }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const button = document.querySelector('[data-pdf-download]');
+    if (!button) return;
+
+    button.addEventListener('click', function () {
+        if (button.classList.contains('is-loading')) return;
+        button.classList.add('is-loading');
+        button.setAttribute('aria-busy', 'true');
+        button.querySelector('.pdf-button-label').textContent = 'Generating PDF...';
+
+        window.setTimeout(function () {
+            button.classList.remove('is-loading');
+            button.removeAttribute('aria-busy');
+            button.querySelector('.pdf-button-label').textContent = 'Download PDF Report';
+        }, 2500);
+    });
+});
+</script>
+{% endblock %}

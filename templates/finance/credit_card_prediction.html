@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Credit Card Approval - Prediction Hub{% endblock %}
+{% block page_title %}Credit Card Approval Prediction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="form-card">
+            <div class="form-card-header finance">
+                <div class="form-icon">
+                    <i class="bi bi-credit-card-fill"></i>
+                </div>
+                <div>
+                    <h4>Credit Card Approval Prediction</h4>
+                    <p>Enter your details to check credit card eligibility</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <form method="POST" class="prediction-form needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Age</label>
+                            {{ form.age }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Annual Income</label>
+                            {{ form.annual_income }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Employment Status</label>
+                            {{ form.employment_status }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Family Status</label>
+                            {{ form.family_status }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Housing Type</label>
+                            {{ form.housing_type }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Education Level</label>
+                            {{ form.education_level }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Existing Credits</label>
+                            {{ form.existing_credit }}
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn-primary-custom">
+                            <i class="bi bi-cpu"></i> Check Eligibility
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

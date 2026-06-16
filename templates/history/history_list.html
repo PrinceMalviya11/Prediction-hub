@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% block title %}Prediction History - Prediction Hub{% endblock %}
+{% block page_title %}Prediction History{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+    <div>
+        <h5 class="fw-bold mb-1">All Predictions</h5>
+        <p class="text-muted mb-0" style="font-size:0.85rem;">{{ total_count }} records found</p>
+    </div>
+</div>
+
+<div class="filter-bar">
+    <form method="GET" class="d-flex gap-2 flex-wrap align-items-center" style="width:100%;">
+        <select name="module" class="form-select" style="max-width:180px;" onchange="this.form.submit()">
+            <option value="">All Modules</option>
+            <option value="Finance" {% if module == 'Finance' %}selected{% endif %}>Finance</option>
+            <option value="Health" {% if module == 'Health' %}selected{% endif %}>Health</option>
+            <option value="Education" {% if module == 'Education' %}selected{% endif %}>Education</option>
+        </select>
+        <button type="submit" class="btn-primary-custom" style="padding:8px 18px;">
+            <i class="bi bi-search"></i> Filter
+        </button>
+        {% if module %}
+        <a href="{% url 'history:history_list' %}" class="btn-outline-custom" style="padding:8px 18px;">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="table-responsive d-none d-md-block table-modern mt-3">
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Module</th>
+                <th>Prediction Type</th>
+                <th>Result</th>
+                <th>Date & Time</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in page_obj %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>
+                    <span class="badge-module badge-{{ record.module|lower }}">
+                        {{ record.module }}
+                    </span>
+                </td>
+                <td>{{ record.prediction_type }}</td>
+                <td>
+                    <span class="badge-module {% if 'Approved' in record.prediction_result or 'Placed' in record.prediction_result or 'Non' in record.prediction_result or 'No Heart' in record.prediction_result %}badge-approved{% else %}badge-rejected{% endif %}">
+                        {{ record.prediction_result }}
+                    </span>
+                </td>
+                <td>{{ record.created_at|date:"M d, Y H:i" }}</td>
+                <td>
+                    <a href="{% url 'history:history_detail' record.pk %}" class="btn-outline-custom" style="padding:4px 10px;font-size:0.75rem;">
+                        <i class="bi bi-eye"></i> View
+                    </a>
+                    <form method="POST" action="{% url 'history:history_delete' record.pk %}" style="display:inline;" onsubmit="return confirmDelete(event)">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-danger-custom" style="padding:4px 10px;font-size:0.75rem;">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">
+                    <div class="empty-state">
+                        <i class="bi bi-clock-history"></i>
+                        <h5>No Predictions Yet</h5>
+                        <p>Start making predictions to see your history here.</p>
+                        <a href="{% url 'home' %}" class="btn-primary-custom mt-2">
+                            <i class="bi bi-arrow-right"></i> Make a Prediction
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Mobile & Tablet View (Cards Layout) -->
+<div class="d-md-none mt-3">
+    <div class="row g-3">
+        {% for record in page_obj %}
+        <div class="col-12 col-sm-6">
+            <div class="card-modern history-card h-100">
+                <div class="card-body p-3 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="text-muted small">#{{ forloop.counter }}</span>
+                            <span class="badge-module badge-{{ record.module|lower }}">
+                                {{ record.module }}
+                            </span>
+                        </div>
+                        <h6 class="fw-bold text-gray-900 mb-1" style="font-size:0.95rem;">{{ record.prediction_type }}</h6>
+                        <div class="mb-2">
+                            <span class="badge-module {% if 'Approved' in record.prediction_result or 'Placed' in record.prediction_result or 'Non' in record.prediction_result or 'No Heart' in record.prediction_result %}badge-approved{% else %}badge-rejected{% endif %}">
+                                {{ record.prediction_result }}
+                            </span>
+                        </div>
+                        <div class="text-muted mb-3" style="font-size: 0.8rem;">
+                            <i class="bi bi-calendar3 me-1"></i> {{ record.created_at|date:"M d, Y H:i" }}
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 pt-2 border-top">
+                        <a href="{% url 'history:history_detail' record.pk %}" class="btn-outline-custom w-100 justify-content-center py-2" style="font-size:0.8rem;">
+                            <i class="bi bi-eye"></i> View
+                        </a>
+                        <form method="POST" action="{% url 'history:history_delete' record.pk %}" class="w-auto flex-shrink-0" onsubmit="return confirmDelete(event)">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-danger-custom py-2 px-3" style="font-size:0.8rem;">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="empty-state">
+                <i class="bi bi-clock-history"></i>
+                <h5>No Predictions Yet</h5>
+                <p>Start making predictions to see your history here.</p>
+                <a href="{% url 'home' %}" class="btn-primary-custom mt-2">
+                    <i class="bi bi-arrow-right"></i> Make a Prediction
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="mt-4 d-flex justify-content-center">
+    <ul class="pagination pagination-modern">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if module %}&module={{ module }}{% endif %}">&laquo;</a>
+        </li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+            <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ num }}{% if module %}&module={{ module }}{% endif %}">{{ num }}</a>
+            </li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if module %}&module={{ module }}{% endif %}">&raquo;</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

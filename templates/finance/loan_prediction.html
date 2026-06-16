@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Loan Approval Prediction - Prediction Hub{% endblock %}
+{% block page_title %}Loan Approval Prediction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="form-card">
+            <div class="form-card-header finance">
+                <div class="form-icon">
+                    <i class="bi bi-bank"></i>
+                </div>
+                <div>
+                    <h4>Loan Approval Prediction</h4>
+                    <p>Enter applicant details to predict loan approval status</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <form method="POST" class="prediction-form needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Gender</label>
+                            {{ form.gender }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Married</label>
+                            {{ form.married }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Dependents</label>
+                            {{ form.dependents }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Education</label>
+                            {{ form.education }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Self Employed</label>
+                            {{ form.self_employed }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Property Area</label>
+                            {{ form.property_area }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Applicant Income</label>
+                            {{ form.applicant_income }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Co-applicant Income</label>
+                            {{ form.coapplicant_income }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Loan Amount (thousands)</label>
+                            {{ form.loan_amount }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Loan Term</label>
+                            {{ form.loan_term }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Credit History</label>
+                            {{ form.credit_history }}
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn-primary-custom">
+                            <i class="bi bi-cpu"></i> Predict Loan Approval
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
