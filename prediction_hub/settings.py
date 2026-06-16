@@ -12,7 +12,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security
 SECRET_KEY = config('SECRET_KEY', default='django-insecure-pr3d1ct10n-hub-d3v-k3y')
-DEBUG = str(config('DEBUG', default='True')).strip().lower() in {
+DEBUG = str(config('DEBUG', default='False')).strip().lower() in {
     '1', 'true', 'yes', 'on', 'debug', 'development',
 }
 ALLOWED_HOSTS = [h.strip() for h in config('ALLOWED_HOSTS', default='localhost,127.0.0.1').split(',') if h.strip()]
